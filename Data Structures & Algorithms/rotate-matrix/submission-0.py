@@ -1,0 +1,14 @@
+class Solution:        
+    def rotate(self, matrix: List[List[int]]) -> None:
+        rows = len(matrix)
+        cols = len(matrix[0])
+        if rows == 1:
+            return
+
+        def transpose(matrix):
+            for i in range(rows):
+                for j in range(i, cols):
+                    matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+        
+        matrix.reverse()
+        transpose(matrix)
